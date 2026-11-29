@@ -120,7 +120,7 @@ ldd simple_program
 - How the Loader prepares a program to run.
 - How to compile C programs using GCC and Makefile.
 
-The examples are kept simple so they are easy to follow, from creating processes to printing a Banana message during testing.
+The examples are kept simple so they are easy to follow.
 
 ### License
 
