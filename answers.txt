@@ -1,0 +1,163 @@
+CSE233 - Operating Systems
+Assignment: Basic Forks and C Style Development
+
+========================================
+Exercise 1: Using fork()
+========================================
+
+The fork() function is used to create a new process called a child process.
+
+In this program, fork() creates a copy of the parent process.
+
+- If pid == 0, it means the code is running in the child process.
+- If pid > 0, it means the code is running in the parent process.
+- If pid < 0, the process creation failed.
+
+getpid() is used to print the process ID.
+
+Output:
+
+This is the parent process. PID: 12482
+This is the child process. PID: 12483
+
+The PID values can be different each time the program runs.
+
+========================================
+Exercise 2: Starting Processes in the Background
+========================================
+
+To start a process in the background, I used:
+
+sleep 300 &
+
+The sleep command makes the process wait for 300 seconds.
+
+The & symbol allows it to run in the background, so I can use the terminal for other commands.
+
+To show the background jobs, I used:
+
+jobs
+
+The command displayed the running sleep process.
+
+========================================
+Exercise 3: Stopping Processes
+========================================
+
+First, I used this command to find the process ID:
+
+ps aux | grep sleep
+
+It showed the sleep process and its PID.
+
+Then I used:
+
+kill 1317
+
+The process was terminated.
+
+I checked again using:
+
+ps aux | grep sleep
+
+The sleep process was no longer running. The grep command itself could still appear in the output.
+
+========================================
+Exercise 4: Pausing and Resuming a Process
+========================================
+
+First, I started another background process:
+
+sleep 300 &
+
+To pause the process, I used:
+
+kill -STOP 1699
+
+The process became suspended.
+
+To resume it, I used:
+
+kill -CONT 1699
+
+The process continued running.
+
+Finally, I used kill to terminate the process.
+
+========================================
+Exercise 5: Role of the Linker
+========================================
+
+The Linker is used to connect different object files and resolve function references between them.
+
+In this exercise, I created two C files.
+
+file1.c:
+
+This file contains the hello() function, which prints a message.
+
+file2.c:
+
+This file contains the main() function, which calls hello().
+
+I compiled both files using:
+
+gcc file1.c file2.c -o output_program
+
+The Linker connected the hello() function in file1.c with the function call in file2.c.
+
+I also changed the message inside file1.c to:
+
+Mariam!
+
+After compiling the files again, the output changed to:
+
+Mariam!
+
+This shows that changes in the source files appear in the executable after recompiling and linking.
+
+========================================
+Exercise 6: Role of the Loader
+========================================
+
+The Loader is responsible for loading the executable program into memory and preparing it to run.
+
+In this exercise, I created a simple C program that prints:
+
+This is a simple program.
+
+I compiled it using:
+
+gcc simple_program.c -o simple_program
+
+To check the shared libraries, I used:
+
+ldd simple_program
+
+The ldd command displays the shared libraries needed by the program.
+
+These libraries are used when the program runs.
+
+The program was executed successfully using:
+
+./simple_program
+
+Output:
+
+This is a simple program.
+
+========================================
+Difference Between Linker and Loader
+========================================
+
+Linker:
+
+The Linker connects object files and produces an executable program.
+
+Loader:
+
+The Loader loads the executable into memory and prepares it for execution.
+
+========================================
+End of Assignment
+========================================
