@@ -158,6 +158,4 @@ Loader:
 
 The Loader loads the executable into memory and prepares it for execution.
 
-========================================
-End of Assignment
-========================================
+
